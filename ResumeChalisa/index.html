@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชาลิ | Digital Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .image-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+        }
+        .image-modal.show .modal-content {
+            transform: scale(1);
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* เพิ่มสไตล์ให้เปลี่ยนเมาส์เป็นรูปมือเวลาชี้ที่ช่อง Personal Info */
+        .clickable-info {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .clickable-info:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="profile-wrapper">
+                <div class="profile-border-rotate"></div>
+                <div class="profile-inner">
+                    <img src="ccc.jpg" alt="Chalisa Profile" class="profile-img">
+                </div>
+            </div>
+            <h1 class="main-title">CHALISA NAKSAAING<span class="serif-text"></span></h1>
+            <p class="subtitle">Creative Web Developer & Programmer</p>
+            <div class="divider-line"></div>
+            <p class="tagline">"✨Committed to development, learning new things, and creating websites for the future.✨"</p>
+            
+            <div class="navigation-tabs">
+                <button class="tab-btn active" id="tab-profile"><i class="fa-regular fa-user"></i> personal information</button>
+                <button class="tab-btn" id="tab-projects"><i class="fa-solid fa-cubes"></i> Key Achievements <span class="badge">New</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div id="view-profile" class="page-view active">
+            <div class="grid-layout">
+                <div class="column-sidebar">
+                    <div class="glass-card clickable-info" id="trigger-info-card">
+                        <h2 class="section-title"><i class="fa-regular fa-id-card"></i> Personal Info</h2>
+                        <div class="info-group">
+                            <div class="info-item"><span class="label">Name</span><span class="val">Chalisa Naksaaing</span></div>
+                            <div class="info-item"><span class="label">Nickname</span><span class="val">Chompoo</span></div>
+                            <div class="info-item"><span class="label">Sex</span><span class="val">woman</span></div>
+                            <div class="info-item"><span class="label">Nationality</span><span class="val">Thai</span></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h2 class="section-title"><i class="fa-solid fa-code"></i> Skills & Tech</h2>
+                        <div class="skills-badges-grid">
+                            <div class="skill-badge-item">
+                                <i class="fa-brands fa-html5" style="color: #E34F26;"></i> HTML
+                            </div>
+                            <div class="skill-badge-item">
+                                <i class="fa-brands fa-css3-alt" style="color: #1572B6;"></i> CSS
+                            </div>
+                            <div class="skill-badge-item">
+                                <i class="fa-brands fa-js" style="color: #F7DF1E;"></i> JavaScript
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h2 class="section-title"><i class="fa-regular fa-compass"></i> Contact Connection</h2>
+                        <div class="contact-links">
+                            <a href="tel:0984593672" class="contact-pill"><i class="fa-solid fa-phone"></i> 098-4593672</a>
+                            
+                            <a href="mailto:chalisa.poo11@gmail.com" class="contact-pill"><i class="fa-regular fa-envelope"></i> chalisa.poo11@gmail.com</a>
+                            
+                            <a href="https://maps.google.com/?q=Bang+Saphan+Noi+District+Prachuap+Khiri+Khan" target="_blank" class="location-box" style="text-decoration: none; color: inherit; display: flex;">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <strong>Current address</strong>
+                                    <p>Bang Saphan Noi District, Prachuap Khiri Khan Province, Thailand</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column-content">
+                    <div class="glass-card">
+                        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+                        
+                        <a href="https://maps.google.com/?q=Walailak+University" target="_blank" class="edu-box" style="text-decoration: none; color: inherit; display: flex;">
+                            <div class="edu-badge">University</div>
+                            <div class="edu-details">
+                                <h3>Walailak University</h3>
+                                <p class="edu-meta">Faculty of Engineering and Technology — Computer Engineering and Artificial Intelligence Program⚙️🖥️</p>
+                                <p class="edu-text">Focuses on the study of programming, data structures, and modern website architecture design.</p>
+                            </div>
+                        </a>
+                        
+                    </div>
+
+                    <div class="glass-card">
+                        <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Strengths & Abilities</h2>
+                        <div class="strengths-grid">
+                            <div class="strength-item">
+                                <div class="s-icon-wrap"><i class="fa-solid fa-shield-heart"></i></div>
+                                <h4>High level of responsibility</h4>
+                                <p>Delivers work on time and is fully committed to assigned duties.</p>
+                            </div>
+                            <div class="strength-item">
+                                <div class="s-icon-wrap"><i class="fa-solid fa-seedling"></i></div>
+                                <h4>Ready to learn new things.</h4>
+                                <p>Embrace new technologies and continuously develop your skills.</p>
+                            </div>
+                            <div class="strength-item">
+                                <div class="s-icon-wrap"><i class="fa-solid fa-laptop-code"></i></div>
+                                <h4>Web Development Fundamentals</h4>
+                                <p>Possesses a solid understanding of coding structures and the logic behind website development.</p>
+                            </div>
+                            <div class="strength-item">
+                                <div class="s-icon-wrap"><i class="fa-solid fa-user-group"></i></div>
+                                <h4>Teamwork</h4>
+                                <p>Adapts well to the team (teamwork) and possesses smooth coordination skills.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-projects" class="page-view">
+            <div class="showcase-header">
+                <h2>Project Showcase</h2>
+                <p>คลังชิ้นงานและผลงานสร้างสรรค์ทางด้านเทคโนโลยี</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-banner"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="project-body">
+                        <span class="p-tag">Frontend</span>
+                        <h3>Premium Personal Portfolio</h3>
+                        <p>หน้าเว็บพอร์ตโฟลิโอสุดหรูหราสไตล์ Glassmorphic ใช้ธีมสีชมพูครีมพาสเทล พร้อมแอนิเมชันเปลี่ยนหน้าแบบไร้รอยต่อ</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-banner"><i class="fa-solid fa-database"></i></div>
+                    <div class="project-body">
+                        <span class="p-tag">Database</span>
+                        <h3>Smart Management Application</h3>
+                        <p>โครงงานพัฒนาระบบฐานข้อมูลเชิงสัมพันธ์ เพื่อเพิ่มประสิทธิภาพในการจัดเก็บและเรียกใช้งานข้อมูลอย่างเป็นระบบ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="imageModal" class="image-modal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <img src="ccc.jpg" alt="Personal Info Image" class="modal-content">
+    </div>
+
+    <footer class="footer">
+        <p>© chalisa🩷</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const infoCard = document.getElementById('trigger-info-card');
+        const closeBtn = document.getElementById('closeModal');
+
+        // ฟังก์ชันเปิด Modal
+        function openModal() {
+            modal.classList.add('show');
+        }
+
+        // ฟังก์ชันปิด Modal
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        // เมื่อคลิกที่ช่อง Personal Info Card ให้เปิดรูป
+        if(infoCard) {
+            infoCard.addEventListener('click', openModal);
+        }
+
+        // เมื่อคลิกปุ่มกากบาท (x) ให้ปิดรูป
+        closeBtn.addEventListener('click', closeModal);
+
+        // เมื่อคลิกพื้นที่ว่างข้างนอกรูปภาพ ให้ปิดรูป
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
